@@ -15,3 +15,15 @@ Earth for BSD: houses on a sphere, exact non-repeatable addresses, postal math.
 
 Analog claimed. No BSD proof claimed. Holes labeled in MAPPING.md.
 Theory shared, complete designs withheld.
+
+## Index
+
+- LARGE-PROBLEMS.md — BSD + P=NP combined, one foundation, and the
+  MillenniumClock 8 docks they sit on
+- P-Equals-NP-Earth-Analog(1).md — P=NP earth/postal analog
+- MAPPING.md — mapping and holes
+- BSDRank.lean — Lean container model, holes as sorry
+- simulation.py — simulation
+- Story.text — repository overview and architecture
+- RELEASE-V0-1-0-Alpha(1).md — v0.1.0-alpha release note
+- bsd-earth-analog-watermarked.png — BSD Earth Analog poster, master copy sheet
