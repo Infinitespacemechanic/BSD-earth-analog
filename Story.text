@@ -1,0 +1,118 @@
+# BSD Earth Analog & Lean 4 Container Model
+
+> **Formalization Framework, Discrete Spatial Lattice Mapping, and Physical Analogue for the BSD Conjecture and P vs. NP Complexity**  
+> *Author:* Rob Laakkonen (Infinitespacemechanic)
+
+---
+
+## 📌 Repository Overview
+
+This repository formalizes the **BSD Rank Container Model** and the **Earth Analog Physical Address Framework** in **Lean 4** and **Python**.
+
+Rather than relying on continuous metric space or smooth geometric boundary formulas upfront, this framework maps mathematical objects—such as Mordell-Weil generators, local-to-global ring reductions, and computational decision trees—onto a discrete **720-clock lattice** (`Clock := Fin 720`) derived from a 24 x 15 = 360 ideal planetary address grid.
+
+Every incomplete theoretical step is explicitly labeled with Lean's `sorry` keyword as a **`HOLE`**, establishing an honest, transparent baseline for further development.
+
+---
+
+## 📐 Core Architecture & Physical Analog
+
+### 1. Discrete 720-Clock Lattice (`Clock := Fin 720`)
+Continuous geometric shape is left unconstrained ("Container shape does not matter"). Spatial locations are evaluated strictly on a finite discrete clock ring where zero-seam alignment is tested via `SharedZero c` (`c.val % 12 == 0`).
+
+### 2. Houses vs. Addresses (Mordell-Weil Rank)
+* **Addresses as Locations**: An address (`Clock`) is strictly where a physical house stands, *not* an integer multiple of the generator.
+* **Marked Generator Filter**: Defining `House` with a `marked : Bool` flag separates physical structures from spatial coordinates. 
+* **Elimination of Modular Collapse**: Address sets like {1, 2, 4} evaluate to **Rank 1** when only address 1 is marked free, preventing address multiples from collapsing generator counts.
+
+### 3. Three-Occupant Nesting (`Occupants`)
+A single host address (e.g., `houseAddr := 180`) can contain three unique interior points (`h_unique : points.Nodup`, `h_len : points.length = 3`) that share the central core without multiplying the host location's generator rank.
+
+### 4. Positive Residual Balance (`lean = pi/3 - 1 > 0`)
+The geometric angular cut kerf `lean = pi/3 - 1` (approx. 0.0472) is formally proved in Lean 4 (`theorem residual_never_zero : lean > 0`). This non-zero offset ensures that loop returns back to the 12 = 0 center seam never completely zero out.
+
+### 5. P vs. NP "Bit to It" Physical Mapping
+* **P (Hierarchical Path)**: Finding a target address is modeled as a 6-level ZIP code narrowing path (Sphere -> Region -> Post Office -> Sector -> Segment -> Delivery Point), avoiding brute-force search over unstructured space.
+* **NP (Candidate Certificate)**: The NP candidate is the marked address tag ("the bit").
+* **Verification ("Bit to It")**: Verification checks that the binary mark ("bit") corresponds to physical mass ("it") at that spatial cell and completes its return loop to the central post office in 1 step.
+
+---
+
+## 🔬 Lean 4 Code Structure & Open Holes (`HOLE`)
+
+The formalization file `BSDRank.lean` (contained in `BSDlean.txt`) compiles discrete structures while explicitly tracking 7 open theoretical gaps:
+
+| Lean Construction / Theorem | Status | Description of Open Gap (`HOLE`) |
+| :--- | :---: | :--- |
+| `structure Container` | `HOLE` | Continuous boundary geometry and shape independence are unformalized. |
+| `structure Point` & `UniqueZero` | `HOLE` | Address injectivity and continuous metrics are discrete counters. |
+| `combine_closes_against_center` | `HOLE` | Discrete modulo arithmetic is used instead of the continuous chord-and-tangent elliptic curve group law. |
+| `generators_generate_rest` | `HOLE` | Inductive generation of the free group from marked generators is unproven. |
+| `clock_locks_local_to_global` | `HOLE` | Mechanism equating local ring counts to global generator rank is unproven. |
+| `returns_to_center_count_eq_marked_generators` | `HOLE` | Return multiplicity equality to rank is set by model definition rather than derived from analytic L-functions at s=1. |
+| `structure Occupants` | `HOLE` | Physical core-sharing mechanics are unproven beyond discrete list syntax. |
+
+---
+
+## 🐍 Python Simulation Script
+
+The accompanying Python verification script (`simulate_earth_analog.py`) tests the discrete 720-clock lattice logic:
+
+```bash
+# Run simulation
+python3 simulate_earth_analog.py
+```
+
+### Verified Output:
+```text
+=== Earth Analog 720-Clock Simulation Results ===
+lean residual = pi/3 - 1 = 0.047198 (> 0: True)
+--------------------------------------------------
+Test 1: houses124 [address 1 (marked=True), address 2 (marked=False), address 4 (marked=False)]
+  Rank(houses124): 1
+  independentReturns(houses124): 1
+
+Test 2: freeThree [address 60 (marked=True), address 120 (marked=True), address 240 (marked=True)]
+  Rank(freeThree): 3
+  independentReturns(freeThree): 3
+```
+
+---
+
+## 📦 Release & Archiving Workflow (`v0.1.0-alpha`)
+
+### How to Create the Release:
+1. **Push updates to GitHub**:
+   ```bash
+   git add README.md BSDRank.lean simulate_earth_analog.py
+   git commit -m "Tag v0.1.0-alpha release with full HOLE breakdown and README"
+   git push origin main
+   ```
+2. **Create Tag and Release on GitHub**:
+   * Go to **Releases -> Draft a new release**.
+   * Tag version: `v0.1.0-alpha`.
+   * Title: `v0.1.0-alpha: BSD Container Model & Earth Analog Initial Formalization`.
+   * Description: Copy the overview and open hole table above.
+
+3. **Archive on Zenodo**:
+   * Log into Zenodo.org with your GitHub credentials.
+   * Flip the repository switch for your repository to **ON**.
+   * Publishing the GitHub release will automatically issue a permanent **Digital Object Identifier (DOI)**.
+
+---
+
+## 📜 Citation & License
+
+If referencing this project in academic research or technical reviews, please cite:
+
+```bibtex
+@software{laakkonen2026bsd,
+  author       = {Rob Laakkonen},
+  title        = {BSD Earth Analog & Lean 4 Container Model},
+  year         = 2026,
+  publisher    = {Zenodo / GitHub},
+  version      = {v0.1.0-alpha}
+}
+```
+
+This project is licensed under the **MIT License**.
