@@ -27,3 +27,4 @@ Theory shared, complete designs withheld.
 - Story.text — repository overview and architecture
 - RELEASE-V0-1-0-Alpha(1).md — v0.1.0-alpha release note
 - bsd-earth-analog-watermarked.png — BSD Earth Analog poster, master copy sheet
+- HOW-UPT-REPLACES-GRAVITY.md — audio transcript, UPT replaces gravity
